@@ -7,7 +7,7 @@ import requests
 import joblib
 
 st.set_page_config(page_title="Panadería - Ventas", page_icon="🥐", layout="wide")
-st.title("🥐 Sistema de Análisis y Predicción de Producción — Panadería")
+st.title("Sistema de Análisis y Predicción de Producción — Panadería")
 st.markdown("Planificación diaria de piezas para reducir sobrantes y evitar agotamientos.")
 
 @st.cache_data
@@ -19,7 +19,7 @@ def cargar_datos():
 
 df, resumen = cargar_datos()
 
-with st.expander("🧹 Ver auditoría de limpieza de datos (Antes vs. Después)", expanded=False):
+with st.expander("Ver auditoría de limpieza de datos (Antes vs. Después)", expanded=False):
     col_a, col_b = st.columns(2)
     with col_a:
         st.subheader("Datos Crudos (Antes)")
@@ -27,3 +27,18 @@ with st.expander("🧹 Ver auditoría de limpieza de datos (Antes vs. Después)"
     with col_b:
         st.subheader("Datos Procesados (Después)")
         st.json(resumen["despues"])
+
+st.sidebar.header("Filtros Interactivos")
+productos_sel = st.sidebar.multiselect("1. Producto:", sorted(df["producto"].unique()), default=sorted(df["producto"].unique()))
+dias_sel = st.sidebar.multiselect("2. Día de la semana:", ["Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"], default=["Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"])
+climas_sel = st.sidebar.multiselect("3. Clima:", sorted(df["clima"].unique()), default=sorted(df["clima"].unique()))
+
+df_filtrado = df[
+    (df["producto"].isin(productos_sel)) &
+    (df["dia_semana"].isin(dias_sel)) &
+    (df["clima"].isin(climas_sel))
+]
+
+if df_filtrado.empty:
+    st.warning("No hay registros con los filtros seleccionados.")
+    st.stop()
