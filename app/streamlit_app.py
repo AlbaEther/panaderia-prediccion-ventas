@@ -92,3 +92,12 @@ with g5:
 with g6:
     fig6 = px.histogram(df_filtrado, x="nivel_demanda", color="nivel_demanda", title="6. Frecuencia de Nivel de Demanda (Histograma)")
     st.plotly_chart(fig6, use_container_width=True)
+
+st.subheader("📥 Exportar Datos Filtrados")
+csv_descarga = df_filtrado.to_csv(index=False).encode("utf-8")
+st.download_button(
+    label="Descargar reporte filtrado en CSV",
+    data=csv_descarga,
+    file_name="reporte_panaderia_filtrado.csv",
+    mime="text/csv"
+)
