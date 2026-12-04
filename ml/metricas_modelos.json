@@ -1,0 +1,36 @@
+{
+    "mejor_modelo": "Gradient Boosting",
+    "criterio_seleccion": "menor RMSE_validacion",
+    "variables_entrada": [
+        "producto",
+        "dia_semana",
+        "clima",
+        "precio_unitario"
+    ],
+    "variable_objetivo": "piezas_vendidas",
+    "registros_entrenamiento": 271,
+    "registros_prueba": 68,
+    "metricas": [
+        {
+            "modelo": "Linear Regression",
+            "RMSE_validacion": 17.912144869088053,
+            "MAE": 12.254026048563546,
+            "RMSE": 17.604086337518634,
+            "R2": 0.9367694519000986
+        },
+        {
+            "modelo": "Random Forest",
+            "RMSE_validacion": 15.61448057889115,
+            "MAE": 11.676924917946977,
+            "RMSE": 16.714092539331265,
+            "R2": 0.9430012185202101
+        },
+        {
+            "modelo": "Gradient Boosting",
+            "RMSE_validacion": 15.035133178383788,
+            "MAE": 12.240255163912936,
+            "RMSE": 18.21253737419604,
+            "R2": 0.9323230343217923
+        }
+    ]
+}

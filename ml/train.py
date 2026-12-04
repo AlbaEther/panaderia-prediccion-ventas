@@ -10,6 +10,8 @@ from pathlib import Path
 import numpy as np
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import KFold, cross_val_score
+import json
+import joblib
 
 RAIZ = Path(__file__).resolve().parents[1]
 df = pd.read_csv(RAIZ / "data" / "clean" / "ventas_limpias.csv")
@@ -105,6 +107,36 @@ mejor_resultado = min(
 
 mejor_nombre = mejor_resultado["modelo"]
 mejor_modelo = modelos_entrenados[mejor_nombre]
+
+carpeta_ml = RAIZ / "ml"
+carpeta_ml.mkdir(parents=True, exist_ok=True)
+
+ruta_modelo = carpeta_ml / "modelo.pkl"
+ruta_metricas = carpeta_ml / "metricas_modelos.json"
+
+joblib.dump(mejor_modelo, ruta_modelo)
+
+resumen = {
+    "mejor_modelo": mejor_nombre,
+    "criterio_seleccion": "menor RMSE_validacion",
+    "variables_entrada": columnas_entrada,
+    "variable_objetivo": objetivo,
+    "registros_entrenamiento": len(X_train),
+    "registros_prueba": len(X_test),
+    "metricas": resultados,
+}
+
+with ruta_metricas.open("w", encoding="utf-8") as archivo:
+    json.dump(
+        resumen,
+        archivo,
+        ensure_ascii=False,
+        indent=4,
+        allow_nan=False,
+    )
+
+print(f"\nModelo guardado: {ruta_modelo}")
+print(f"Metricas guardadas: {ruta_metricas}")
 
 print("\nCOMPARACION DE MODELOS")
 print(pd.DataFrame(resultados).round(4).to_string(index=False))
