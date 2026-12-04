@@ -60,3 +60,35 @@ k4.metric("Ingresos Totales", f"${ingresos_totales:,.2f}")
 k5.metric("Aprovechamiento Prom.", f"{aprovechamiento_prom:.1f}%")
 k6.metric("Ingreso Prom. / Reg.", f"${ticket_promedio:,.2f}")
 st.divider()
+
+st.subheader("Análisis Visual de Demanda y Merma")
+g1, g2 = st.columns(2)
+
+with g1:
+    df_prod = df_filtrado.groupby("producto")[["piezas_vendidas", "piezas_sobrantes"]].sum().reset_index()
+    fig1 = px.bar(df_prod, x="producto", y=["piezas_vendidas", "piezas_sobrantes"], barmode="group", title="1. Vendidas vs. Sobrantes por Producto (Barras)")
+    st.plotly_chart(fig1, use_container_width=True)
+
+with g2:
+    df_fecha = df_filtrado.groupby("fecha")["ingreso_total"].sum().reset_index()
+    fig2 = px.line(df_fecha, x="fecha", y="ingreso_total", markers=True, title="2. Tendencia Diaria de Ingresos (Líneas)")
+    st.plotly_chart(fig2, use_container_width=True)
+
+g3, g4 = st.columns(2)
+with g3:
+    df_pie = df_filtrado.groupby("producto")["ingreso_total"].sum().reset_index()
+    fig3 = px.pie(df_pie, names="producto", values="ingreso_total", hole=0.4, title="3. Participación de Ingresos (Dona)")
+    st.plotly_chart(fig3, use_container_width=True)
+
+with g4:
+    fig4 = px.box(df_filtrado, x="dia_semana", y="piezas_vendidas", color="dia_semana", title="4. Dispersión por Día (Boxplot)")
+    st.plotly_chart(fig4, use_container_width=True)
+
+g5, g6 = st.columns(2)
+with g5:
+    fig5 = px.scatter(df_filtrado, x="piezas_producidas", y="piezas_vendidas", color="clima", size="precio_unitario", hover_data=["producto"], title="5. Producción vs. Venta por Clima (Dispersión)")
+    st.plotly_chart(fig5, use_container_width=True)
+
+with g6:
+    fig6 = px.histogram(df_filtrado, x="nivel_demanda", color="nivel_demanda", title="6. Frecuencia de Nivel de Demanda (Histograma)")
+    st.plotly_chart(fig6, use_container_width=True)
