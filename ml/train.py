@@ -1,3 +1,7 @@
+from sklearn.base import clone
+from sklearn.pipeline import Pipeline
+from sklearn.linear_model import LinearRegression
+from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from pathlib import Path
 
 import pandas as pd
@@ -40,6 +44,33 @@ preprocesador = ColumnTransformer(
         ("numeros", "passthrough", ["precio_unitario"]),
     ]
 )
+
+modelos = {
+    "Linear Regression": LinearRegression(),
+    "Random Forest": RandomForestRegressor(
+        n_estimators=150,
+        random_state=42,
+    ),
+    "Gradient Boosting": GradientBoostingRegressor(
+        n_estimators=150,
+        random_state=42,
+    ),
+}
+
+modelos_entrenados = {}
+
+for nombre, estimador in modelos.items():
+    pipeline = Pipeline(
+        steps=[
+            ("prep", clone(preprocesador)),
+            ("model", estimador),
+        ]
+    )
+
+    pipeline.fit(X_train, y_train)
+    modelos_entrenados[nombre] = pipeline
+
+    print(f"Entrenado: {nombre}")
 
 print(f"Registros: {len(df)}")
 print(f"Entrenamiento: {len(X_train)}")
