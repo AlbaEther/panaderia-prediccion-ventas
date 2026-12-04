@@ -42,3 +42,21 @@ df_filtrado = df[
 if df_filtrado.empty:
     st.warning("No hay registros con los filtros seleccionados.")
     st.stop()
+
+st.subheader("Indicadores Clave de Producción y Ventas (KPIs)")
+k1, k2, k3, k4, k5, k6 = st.columns(6)
+
+total_producidas = int(df_filtrado["piezas_producidas"].sum())
+total_vendidas = int(df_filtrado["piezas_vendidas"].sum())
+total_sobrantes = int(df_filtrado["piezas_sobrantes"].sum())
+ingresos_totales = float(df_filtrado["ingreso_total"].sum())
+aprovechamiento_prom = float(df_filtrado["porcentaje_venta"].mean())
+ticket_promedio = float(df_filtrado["ingreso_total"].mean())
+
+k1.metric("Piezas Producidas", f"{total_producidas:,}")
+k2.metric("Piezas Vendidas", f"{total_vendidas:,}")
+k3.metric("Piezas Sobrantes", f"{total_sobrantes:,}", delta=f"-{total_sobrantes}", delta_color="inverse")
+k4.metric("Ingresos Totales", f"${ingresos_totales:,.2f}")
+k5.metric("Aprovechamiento Prom.", f"{aprovechamiento_prom:.1f}%")
+k6.metric("Ingreso Prom. / Reg.", f"${ticket_promedio:,.2f}")
+st.divider()
