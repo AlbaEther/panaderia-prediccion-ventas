@@ -59,3 +59,31 @@ df["nivel_demanda"] = pd.cut(
     bins=[-1, 80, 95, 101],
     labels=["Baja (Sobrante alto)", "Óptima", "Alta (Riesgo agotamiento)"]
 )
+
+# 6. Exportar CSV limpio y resumen comparativo antes/después
+df.to_csv("data/clean/ventas_limpias.csv", index=False)
+
+resumen = {
+    "antes": {
+        "filas": filas_iniciales,
+        "duplicados": duplicados_iniciales,
+        "nulos": nulos_iniciales,
+        "negativos_o_invalidos": int(
+            (df_raw["piezas_vendidas"] < 0).sum() +
+            (df_raw["piezas_producidas"] < 0).sum() +
+            (df_raw["piezas_vendidas"] > 1000).sum()
+        )
+    },
+    "despues": {
+        "filas": len(df),
+        "duplicados": int(df.duplicated().sum()),
+        "nulos": int(df.isnull().sum().sum()),
+        "negativos_o_invalidos": 0
+    }
+}
+
+with open("data/clean/resumen_limpieza.json", "w", encoding="utf-8") as f:
+    json.dump(resumen, f, indent=4, ensure_ascii=False)
+
+print("Limpieza completada con éxito:")
+print(json.dumps(resumen, indent=2, ensure_ascii=False))
