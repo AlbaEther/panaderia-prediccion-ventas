@@ -42,3 +42,20 @@ df = df.dropna().reset_index(drop=True)
 
 df["piezas_producidas"] = df["piezas_producidas"].astype(int)
 df["piezas_vendidas"] = df["piezas_vendidas"].astype(int)
+
+# 5. Cuatro transformaciones automatizadas
+# Transformación 1: Piezas sobrantes (merma)
+df["piezas_sobrantes"] = df["piezas_producidas"] - df["piezas_vendidas"]
+
+# Transformación 2: Ingreso total ($)
+df["ingreso_total"] = (df["piezas_vendidas"] * df["precio_unitario"]).round(2)
+
+# Transformación 3: Porcentaje de aprovechamiento (%)
+df["porcentaje_venta"] = ((df["piezas_vendidas"] / df["piezas_producidas"]) * 100).round(2)
+
+# Transformación 4: Clasificación de nivel de demanda
+df["nivel_demanda"] = pd.cut(
+    df["porcentaje_venta"],
+    bins=[-1, 80, 95, 101],
+    labels=["Baja (Sobrante alto)", "Óptima", "Alta (Riesgo agotamiento)"]
+)
