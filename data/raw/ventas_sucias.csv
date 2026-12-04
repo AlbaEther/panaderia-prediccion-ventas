@@ -1,0 +1,376 @@
+fecha,producto,dia_semana,clima,precio_unitario,piezas_producidas,piezas_vendidas
+01/01/2026, concha ,Jueves,Soleado,12.0,81,80.0
+01/01/2026, bolillo ,Jueves,Soleado,3.5,224,217.0
+01/01/2026, cuernito ,Jueves,Soleado,15.0,70,55.0
+01/01/2026, dona chocolate ,Jueves,Soleado,18.0,58,45.0
+01/01/2026, oreja ,Jueves,Soleado,14.0,45,45.0
+01/01/2026, pan de muerto ,Jueves,Soleado,25.0,33,-15.0
+2026-01-02,Concha,Viernes,Soleado,12.0,77,58.0
+2026-01-02,Bolillo,Viernes,Soleado,3.5,211,203.0
+2026-01-02,Cuernito,Viernes,Soleado,15.0,55,41.0
+2026-01-02,Dona Chocolate,Viernes,Soleado,18.0,60,56.0
+2026-01-02,Oreja,Viernes,Soleado,14.0,56,42.0
+2026-01-02,Pan de Muerto,Viernes,Soleado,25.0,54,45.0
+2026-01-03,Concha,Sabado,Lluvioso,12.0,122,93.0
+2026-01-03,Bolillo,Sabado,Lluvioso,3.5,324,265.0
+2026-01-03,Cuernito,Sabado,Lluvioso,15.0,91,85.0
+2026-01-03,Dona Chocolate,Sabado,,,73,
+2026-01-03,Oreja,Sabado,Lluvioso,14.0,79,60.0
+2026-01-03,Pan de Muerto,Sabado,Lluvioso,25.0,66,62.0
+2026-01-04,Concha,Domingo,Nublado,12.0,104,80.0
+2026-01-04,Bolillo,Domingo,Nublado,3.5,268,268.0
+2026-01-04,Cuernito,Domingo,Nublado,15.0,78,77.0
+2026-01-04,Dona Chocolate,Domingo,Nublado,18.0,60,45.0
+2026-01-04,Oreja,Domingo,Nublado,14.0,-40,44.0
+2026-01-04,Pan de Muerto,Domingo,Nublado,25.0,54,51.0
+2026-01-05,Concha,Lunes,Nublado,12.0,86,77.0
+2026-01-05,Bolillo,Lunes,Nublado,3.5,224,179.0
+2026-01-05,Cuernito,Lunes,Nublado,15.0,66,54.0
+2026-01-05,Dona Chocolate,Lunes,Nublado,18.0,47,45.0
+2026-01-05,Oreja,Lunes,Nublado,14.0,40,32.0
+2026-01-05,Pan de Muerto,Lunes,Nublado,25.0,33,26.0
+2026-01-06,Concha,Martes,Nublado,12.0,92,90.0
+2026-01-06,Bolillo,Martes,Nublado,3.5,211,183.0
+2026-01-06,Cuernito,Martes,Nublado,15.0,53,49.0
+2026-01-06,Dona Chocolate,Martes,Nublado,18.0,55,46.0
+2026-01-06,Oreja,Martes,Nublado,14.0,48,38.0
+2026-01-06,Pan de Muerto,Martes,Nublado,25.0,54,54.0
+2026-01-07,Concha,Miercoles,Soleado,12.0,95,82.0
+2026-01-07,Bolillo,Miercoles,Soleado,3.5,227,207.0
+2026-01-07,Cuernito,Miercoles,Soleado,15.0,73,62.0
+2026-01-07,Dona Chocolate,Miercoles,Soleado,18.0,52,41.0
+2026-01-07,Oreja,Miercoles,Soleado,14.0,49,39.0
+2026-01-07,Pan de Muerto,Miercoles,Soleado,25.0,54,54.0
+2026-01-08,Concha,Jueves,,,98,
+2026-01-08,Bolillo,Jueves,Soleado,3.5,217,163.0
+2026-01-08,Cuernito,Jueves,Soleado,15.0,60,48.0
+2026-01-08,Dona Chocolate,Jueves,Soleado,18.0,47,45.0
+2026-01-08,Oreja,Jueves,Soleado,14.0,35,32.0
+2026-01-08,Pan de Muerto,Jueves,Soleado,25.0,39,33.0
+2026-01-09,Concha,Viernes,Frio,12.0,100,9999.0
+2026-01-09,Bolillo,Viernes,Frio,3.5,262,245.0
+2026-01-09,Cuernito,Viernes,Frio,15.0,63,49.0
+2026-01-09,Dona Chocolate,Viernes,Frio,18.0,72,60.0
+2026-01-09,Oreja,Viernes,Frio,14.0,67,63.0
+2026-01-09,Pan de Muerto,Viernes,Frio,25.0,49,46.0
+2026-01-10,Concha,Sabado,Soleado,12.0,98,87.0
+2026-01-10,Bolillo,Sabado,Soleado,3.5,269,269.0
+2026-01-10,Cuernito,Sabado,,,67,
+2026-01-10,Dona Chocolate,Sabado,,,74,
+2026-01-10,Oreja,Sabado,Soleado,14.0,52,39.0
+2026-01-10,Pan de Muerto,Sabado,Soleado,25.0,54,47.0
+11/01/2026,Concha,Domingo,Soleado,12.0,105,92.0
+11/01/2026,Bolillo,Domingo,Soleado,3.5,283,214.0
+11/01/2026,Cuernito,Domingo,Soleado,15.0,71,63.0
+11/01/2026,Dona Chocolate,Domingo,Soleado,18.0,55,55.0
+11/01/2026,Oreja,Domingo,Soleado,14.0,68,63.0
+11/01/2026,Pan de Muerto,Domingo,Soleado,25.0,54,52.0
+2026-01-12,Concha,Lunes,Soleado,12.0,78,78.0
+2026-01-12,Bolillo,Lunes,Soleado,3.5,216,180.0
+2026-01-12,Cuernito,Lunes,Soleado,15.0,71,71.0
+2026-01-12,Dona Chocolate,Lunes,Soleado,18.0,49,48.0
+2026-01-12,Oreja,Lunes,Soleado,14.0,59,46.0
+2026-01-12,Pan de Muerto,Lunes,Soleado,25.0,41,33.0
+2026-01-13, concha ,Martes,Nublado,12.0,85,72.0
+2026-01-13, bolillo ,Martes,Nublado,3.5,232,232.0
+2026-01-13, cuernito ,Martes,Nublado,15.0,56,56.0
+2026-01-13, dona chocolate ,Martes,Nublado,18.0,40,32.0
+2026-01-13, oreja ,Martes,Nublado,14.0,59,58.0
+2026-01-13, pan de muerto ,Martes,Nublado,25.0,38,31.0
+2026-01-14,Concha,Miercoles,Nublado,12.0,80,72.0
+2026-01-14,Bolillo,Miercoles,Nublado,3.5,218,195.0
+2026-01-14,Cuernito,Miercoles,Nublado,15.0,50,39.0
+2026-01-14,Dona Chocolate,Miercoles,Nublado,18.0,51,41.0
+2026-01-14,Oreja,Miercoles,,,56,
+2026-01-14,Pan de Muerto,Miercoles,Nublado,25.0,53,50.0
+2026-01-15,Concha,Jueves,Soleado,12.0,91,70.0
+2026-01-15,Bolillo,Jueves,Soleado,3.5,229,188.0
+2026-01-15,Cuernito,Jueves,Soleado,15.0,56,50.0
+2026-01-15,Dona Chocolate,Jueves,Soleado,18.0,56,44.0
+2026-01-15,Oreja,Jueves,Soleado,14.0,58,44.0
+2026-01-15,Pan de Muerto,Jueves,Soleado,25.0,46,46.0
+2026.01.16,Concha,Viernes,Nublado,12.0,96,72.0
+2026.01.16,Bolillo,Viernes,Nublado,3.5,210,197.0
+2026.01.16,Cuernito,Viernes,Nublado,15.0,51,46.0
+2026.01.16,Dona Chocolate,Viernes,Nublado,18.0,45,37.0
+2026.01.16,Oreja,Viernes,Nublado,14.0,38,29.0
+2026.01.16,Pan de Muerto,Viernes,Nublado,25.0,53,43.0
+2026-01-17,Concha,Sabado,Frio,12.0,118,101.0
+2026-01-17,Bolillo,Sabado,Frio,3.5,328,328.0
+2026-01-17,Cuernito,Sabado,Frio,15.0,98,89.0
+2026-01-17,Dona Chocolate,Sabado,Frio,18.0,77,76.0
+2026-01-17,Oreja,Sabado,Frio,14.0,63,53.0
+2026-01-17,Pan de Muerto,Sabado,Frio,25.0,53,50.0
+2026-01-18,Concha,Domingo,Nublado,12.0,98,90.0
+2026-01-18,Bolillo,Domingo,Nublado,3.5,268,202.0
+2026-01-18,Cuernito,Domingo,Nublado,15.0,67,66.0
+2026-01-18,Dona Chocolate,Domingo,Nublado,18.0,71,66.0
+2026-01-18,Oreja,Domingo,Nublado,14.0,65,65.0
+2026-01-18,Pan de Muerto,Domingo,Nublado,25.0,47,40.0
+2026-01-19,Concha,Lunes,Frio,12.0,109,109.0
+2026-01-19,Bolillo,Lunes,Frio,3.5,264,225.0
+2026-01-19,Cuernito,Lunes,Frio,15.0,86,69.0
+2026-01-19,Dona Chocolate,Lunes,Frio,18.0,59,48.0
+2026-01-19,Oreja,Lunes,Frio,14.0,59,58.0
+2026-01-19,Pan de Muerto,Lunes,Frio,25.0,62,56.0
+2026-01-20,Concha,Martes,Lluvioso,12.0,108,88.0
+2026-01-20,Bolillo,Martes,Lluvioso,3.5,269,269.0
+2026-01-20,Cuernito,Martes,Lluvioso,15.0,66,66.0
+2026-01-20,Dona Chocolate,Martes,Lluvioso,18.0,72,61.0
+2026-01-20,Oreja,Martes,Lluvioso,14.0,46,44.0
+2026-01-20,Pan de Muerto,Martes,,,53,
+21/01/2026,Concha,Miercoles,Soleado,12.0,98,85.0
+21/01/2026,Bolillo,Miercoles,Soleado,3.5,210,197.0
+21/01/2026,Cuernito,Miercoles,Soleado,15.0,60,60.0
+21/01/2026,Dona Chocolate,Miercoles,Soleado,18.0,43,43.0
+21/01/2026,Oreja,Miercoles,,,54,
+21/01/2026,Pan de Muerto,Miercoles,Soleado,25.0,45,35.0
+2026-01-22,Concha,Jueves,,,77,
+2026-01-22,Bolillo,Jueves,Nublado,3.5,227,181.0
+2026-01-22,Cuernito,Jueves,Nublado,15.0,67,60.0
+2026-01-22,Dona Chocolate,Jueves,Nublado,18.0,42,39.0
+2026-01-22,Oreja,Jueves,Nublado,14.0,43,34.0
+2026-01-22,Pan de Muerto,Jueves,Nublado,25.0,33,27.0
+2026-01-23,Concha,Viernes,Frio,12.0,112,90.0
+2026-01-23,Bolillo,Viernes,Frio,3.5,277,261.0
+2026-01-23,Cuernito,Viernes,Frio,15.0,68,65.0
+2026-01-23,Dona Chocolate,Viernes,Frio,18.0,50,45.0
+2026-01-23,Oreja,Viernes,Frio,14.0,62,58.0
+2026-01-23,Pan de Muerto,Viernes,Frio,25.0,59,48.0
+2026-01-24,Concha,Sabado,Lluvioso,12.0,118,118.0
+2026-01-24,Bolillo,Sabado,Lluvioso,3.5,327,327.0
+2026-01-24,Cuernito,Sabado,Lluvioso,15.0,78,66.0
+2026-01-24,Dona Chocolate,Sabado,Lluvioso,18.0,62,57.0
+2026-01-24,Oreja,Sabado,Lluvioso,14.0,55,44.0
+2026-01-24,Pan de Muerto,Sabado,Lluvioso,25.0,63,52.0
+2026-01-25, concha ,Domingo,Lluvioso,12.0,115,112.0
+2026-01-25, bolillo ,Domingo,Lluvioso,3.5,325,325.0
+2026-01-25, cuernito ,Domingo,Lluvioso,15.0,90,90.0
+2026-01-25, dona chocolate ,Domingo,Lluvioso,18.0,64,62.0
+2026-01-25, oreja ,Domingo,Lluvioso,14.0,59,59.0
+2026-01-25, pan de muerto ,Domingo,Lluvioso,25.0,64,58.0
+2026-01-26,Concha,Lunes,Nublado,12.0,77,77.0
+2026-01-26,Bolillo,Lunes,Nublado,3.5,229,191.0
+2026-01-26,Cuernito,Lunes,Nublado,15.0,70,56.0
+2026-01-26,Dona Chocolate,Lunes,Nublado,18.0,40,33.0
+2026-01-26,Oreja,Lunes,Nublado,14.0,52,47.0
+2026-01-26,Pan de Muerto,Lunes,Nublado,25.0,51,48.0
+2026-01-27,Concha,Martes,Nublado,12.0,82,63.0
+2026-01-27,Bolillo,Martes,Nublado,3.5,227,212.0
+2026-01-27,Cuernito,Martes,Nublado,15.0,71,60.0
+2026-01-27,Dona Chocolate,Martes,Nublado,18.0,49,49.0
+2026-01-27,Oreja,Martes,Nublado,14.0,51,51.0
+2026-01-27,Pan de Muerto,Martes,Nublado,25.0,38,36.0
+2026-01-28,Concha,Miercoles,Lluvioso,12.0,107,97.0
+2026-01-28,Bolillo,Miercoles,Lluvioso,3.5,263,261.0
+2026-01-28,Cuernito,Miercoles,Lluvioso,15.0,64,52.0
+2026-01-28,Dona Chocolate,Miercoles,Lluvioso,18.0,73,73.0
+2026-01-28,Oreja,Miercoles,Lluvioso,14.0,50,45.0
+2026-01-28,Pan de Muerto,Miercoles,Lluvioso,25.0,50,40.0
+2026-01-29,Concha,Jueves,Soleado,12.0,82,78.0
+2026-01-29,Bolillo,Jueves,Soleado,3.5,225,172.0
+2026-01-29,Cuernito,Jueves,Soleado,15.0,68,57.0
+2026-01-29,Dona Chocolate,Jueves,Soleado,18.0,41,31.0
+2026-01-29,Oreja,Jueves,Soleado,14.0,57,54.0
+2026-01-29,Pan de Muerto,Jueves,Soleado,25.0,48,42.0
+2026-01-30,Concha,Viernes,Soleado,12.0,96,89.0
+2026-01-30,Bolillo,Viernes,Soleado,3.5,231,190.0
+2026-01-30,Cuernito,Viernes,Soleado,15.0,59,58.0
+2026-01-30,Dona Chocolate,Viernes,Soleado,18.0,61,55.0
+2026-01-30,Oreja,Viernes,Soleado,14.0,39,35.0
+2026-01-30,Pan de Muerto,Viernes,Soleado,25.0,50,41.0
+31/01/2026,Concha,Sabado,Frio,12.0,124,116.0
+31/01/2026,Bolillo,Sabado,Frio,3.5,312,312.0
+31/01/2026,Cuernito,Sabado,Frio,15.0,96,83.0
+31/01/2026,Dona Chocolate,Sabado,Frio,18.0,64,60.0
+31/01/2026,Oreja,Sabado,Frio,14.0,74,58.0
+31/01/2026,Pan de Muerto,Sabado,Frio,25.0,65,58.0
+2026-02-01,Concha,Domingo,Soleado,12.0,114,112.0
+2026-02-01,Bolillo,Domingo,Soleado,3.5,283,249.0
+2026-02-01,Cuernito,Domingo,Soleado,15.0,87,71.0
+2026-02-01,Dona Chocolate,Domingo,Soleado,18.0,72,55.0
+2026-02-01,Oreja,Domingo,Soleado,14.0,54,51.0
+2026-02-01,Pan de Muerto,Domingo,Soleado,25.0,40,32.0
+2026-02-02,Concha,Lunes,Lluvioso,12.0,92,81.0
+2026-02-02,Bolillo,Lunes,Lluvioso,3.5,275,265.0
+2026-02-02,Cuernito,Lunes,Lluvioso,15.0,69,69.0
+2026-02-02,Dona Chocolate,Lunes,Lluvioso,18.0,50,50.0
+2026-02-02,Oreja,Lunes,Lluvioso,14.0,50,47.0
+2026-02-02,Pan de Muerto,Lunes,Lluvioso,25.0,42,39.0
+2026-02-03,Concha,Martes,Lluvioso,12.0,114,87.0
+2026-02-03,Bolillo,Martes,Lluvioso,3.5,269,214.0
+2026-02-03,Cuernito,Martes,Lluvioso,15.0,83,62.0
+2026-02-03,Dona Chocolate,Martes,Lluvioso,18.0,63,48.0
+2026-02-03,Oreja,Martes,Lluvioso,14.0,58,44.0
+2026-02-03,Pan de Muerto,Martes,,,51,
+2026-02-04,Concha,Miercoles,Lluvioso,12.0,96,85.0
+2026-02-04,Bolillo,Miercoles,Lluvioso,3.5,269,266.0
+2026-02-04,Cuernito,Miercoles,Lluvioso,15.0,65,52.0
+2026-02-04,Dona Chocolate,Miercoles,Lluvioso,18.0,54,46.0
+2026-02-04,Oreja,Miercoles,Lluvioso,14.0,53,53.0
+2026-02-04,Pan de Muerto,Miercoles,Lluvioso,25.0,41,31.0
+2026-02-05,Concha,Jueves,,,84,
+2026-02-05,Bolillo,Jueves,Soleado,3.5,210,191.0
+2026-02-05,Cuernito,Jueves,Soleado,15.0,62,49.0
+2026-02-05,Dona Chocolate,Jueves,Soleado,18.0,63,63.0
+2026-02-05,Oreja,Jueves,Soleado,14.0,36,27.0
+2026-02-05,Pan de Muerto,Jueves,Soleado,25.0,49,45.0
+2026-02-06, concha ,Viernes,Frio,12.0,109,100.0
+2026-02-06, bolillo ,Viernes,Frio,3.5,254,225.0
+2026-02-06, cuernito ,Viernes,Frio,15.0,80,79.0
+2026-02-06, dona chocolate ,Viernes,Frio,18.0,61,52.0
+2026-02-06, oreja ,Viernes,Frio,14.0,44,41.0
+2026-02-06, pan de muerto ,Viernes,Frio,25.0,48,38.0
+2026-02-07,Concha,Sabado,Soleado,12.0,108,87.0
+2026-02-07,Bolillo,Sabado,Soleado,3.5,278,210.0
+2026-02-07,Cuernito,Sabado,,,83,
+2026-02-07,Dona Chocolate,Sabado,Soleado,18.0,74,57.0
+2026-02-07,Oreja,Sabado,Soleado,14.0,53,45.0
+2026-02-07,Pan de Muerto,Sabado,Soleado,25.0,49,37.0
+2026-02-08,Concha,Domingo,Frio,12.0,114,94.0
+2026-02-08,Bolillo,Domingo,Frio,3.5,315,247.0
+2026-02-08,Cuernito,Domingo,Frio,15.0,97,82.0
+2026-02-08,Dona Chocolate,Domingo,Frio,18.0,72,72.0
+2026-02-08,Oreja,Domingo,Frio,14.0,58,50.0
+2026-02-08,Pan de Muerto,Domingo,Frio,25.0,72,65.0
+2026-02-09,Concha,Lunes,Soleado,12.0,79,77.0
+2026-02-09,Bolillo,Lunes,Soleado,3.5,212,212.0
+2026-02-09,Cuernito,Lunes,Soleado,15.0,65,51.0
+2026-02-09,Dona Chocolate,Lunes,Soleado,18.0,56,55.0
+2026-02-09,Oreja,Lunes,Soleado,14.0,58,58.0
+2026-02-09,Pan de Muerto,Lunes,Soleado,25.0,34,27.0
+10/02/2026,Concha,Martes,Lluvioso,12.0,114,111.0
+10/02/2026,Bolillo,Martes,Lluvioso,3.5,278,228.0
+10/02/2026,Cuernito,Martes,Lluvioso,15.0,78,71.0
+10/02/2026,Dona Chocolate,Martes,Lluvioso,18.0,69,68.0
+10/02/2026,Oreja,Martes,Lluvioso,14.0,65,54.0
+10/02/2026,Pan de Muerto,Martes,Lluvioso,25.0,56,48.0
+2026-02-11,Concha,Miercoles,Lluvioso,12.0,103,103.0
+2026-02-11,Bolillo,Miercoles,Lluvioso,3.5,272,211.0
+2026-02-11,Cuernito,Miercoles,,,68,
+2026-02-11,Dona Chocolate,Miercoles,Lluvioso,18.0,69,63.0
+2026-02-11,Oreja,Miercoles,Lluvioso,14.0,58,44.0
+2026-02-11,Pan de Muerto,Miercoles,Lluvioso,25.0,42,35.0
+2026-02-12,Concha,Jueves,Nublado,12.0,99,90.0
+2026-02-12,Bolillo,Jueves,Nublado,3.5,230,224.0
+2026-02-12,Cuernito,Jueves,Nublado,15.0,72,70.0
+2026-02-12,Dona Chocolate,Jueves,Nublado,18.0,46,35.0
+2026-02-12,Oreja,Jueves,Nublado,14.0,44,44.0
+2026-02-12,Pan de Muerto,Jueves,Nublado,25.0,43,39.0
+2026-02-13,Concha,Viernes,Soleado,12.0,79,76.0
+2026-02-13,Bolillo,Viernes,Soleado,3.5,220,211.0
+2026-02-13,Cuernito,Viernes,Soleado,15.0,64,50.0
+2026-02-13,Dona Chocolate,Viernes,Soleado,18.0,49,49.0
+2026-02-13,Oreja,Viernes,Soleado,14.0,51,39.0
+2026-02-13,Pan de Muerto,Viernes,Soleado,25.0,36,31.0
+2026-02-14,Concha,Sabado,Soleado,12.0,103,79.0
+2026-02-14,Bolillo,Sabado,Soleado,3.5,282,282.0
+2026-02-14,Cuernito,Sabado,Soleado,15.0,66,51.0
+2026-02-14,Dona Chocolate,Sabado,Soleado,18.0,56,45.0
+2026-02-14,Oreja,Sabado,Soleado,14.0,53,45.0
+2026-02-14,Pan de Muerto,Sabado,Soleado,25.0,40,40.0
+2026.02.15,Concha,Domingo,Nublado,12.0,112,112.0
+2026.02.15,Bolillo,Domingo,Nublado,3.5,289,268.0
+2026.02.15,Cuernito,Domingo,,,68,
+2026.02.15,Dona Chocolate,Domingo,Nublado,18.0,70,68.0
+2026.02.15,Oreja,Domingo,Nublado,14.0,67,64.0
+2026.02.15,Pan de Muerto,Domingo,Nublado,25.0,49,49.0
+2026-02-16,Concha,Lunes,Lluvioso,12.0,98,86.0
+2026-02-16,Bolillo,Lunes,Lluvioso,3.5,266,200.0
+2026-02-16,Cuernito,Lunes,Lluvioso,15.0,81,63.0
+2026-02-16,Dona Chocolate,Lunes,Lluvioso,18.0,58,56.0
+2026-02-16,Oreja,Lunes,Lluvioso,14.0,46,42.0
+2026-02-16,Pan de Muerto,Lunes,Lluvioso,25.0,62,53.0
+2026-02-17,Concha,Martes,Soleado,12.0,91,70.0
+2026-02-17,Bolillo,Martes,Soleado,3.5,210,171.0
+2026-02-17,Cuernito,Martes,Soleado,15.0,55,54.0
+2026-02-17,Dona Chocolate,Martes,,,52,
+2026-02-17,Oreja,Martes,Soleado,14.0,49,49.0
+2026-02-17,Pan de Muerto,Martes,Soleado,25.0,51,51.0
+2026-02-18, concha ,Miercoles,Nublado,12.0,79,65.0
+2026-02-18, bolillo ,Miercoles,Nublado,3.5,228,228.0
+2026-02-18, cuernito ,Miercoles,Nublado,15.0,67,53.0
+2026-02-18, dona chocolate ,Miercoles,Nublado,18.0,56,53.0
+2026-02-18, oreja ,Miercoles,Nublado,14.0,35,32.0
+2026-02-18, pan de muerto ,Miercoles,Nublado,25.0,51,44.0
+2026-02-19,Concha,Jueves,Soleado,12.0,97,74.0
+2026-02-19,Bolillo,Jueves,Soleado,3.5,221,221.0
+2026-02-19,Cuernito,Jueves,Soleado,15.0,65,65.0
+2026-02-19,Dona Chocolate,Jueves,Soleado,18.0,51,39.0
+2026-02-19,Oreja,Jueves,Soleado,14.0,55,45.0
+2026-02-19,Pan de Muerto,Jueves,Soleado,25.0,33,29.0
+20/02/2026,Concha,Viernes,,,109,
+20/02/2026,Bolillo,Viernes,Frio,3.5,258,258.0
+20/02/2026,Cuernito,Viernes,,,83,
+20/02/2026,Dona Chocolate,Viernes,Frio,18.0,58,48.0
+20/02/2026,Oreja,Viernes,Frio,14.0,63,58.0
+20/02/2026,Pan de Muerto,Viernes,Frio,25.0,53,42.0
+2026-02-21,Concha,Sabado,Lluvioso,12.0,126,97.0
+2026-02-21,Bolillo,Sabado,Lluvioso,3.5,314,314.0
+2026-02-21,Cuernito,Sabado,Lluvioso,15.0,81,75.0
+2026-02-21,Dona Chocolate,Sabado,Lluvioso,18.0,63,48.0
+2026-02-21,Oreja,Sabado,Lluvioso,14.0,72,65.0
+2026-02-21,Pan de Muerto,Sabado,Lluvioso,25.0,52,39.0
+2026-02-22,Concha,Domingo,Frio,12.0,113,111.0
+2026-02-22,Bolillo,Domingo,Frio,3.5,326,326.0
+2026-02-22,Cuernito,Domingo,Frio,15.0,93,80.0
+2026-02-22,Dona Chocolate,Domingo,Frio,18.0,86,86.0
+2026-02-22,Oreja,Domingo,Frio,14.0,71,71.0
+2026-02-22,Pan de Muerto,Domingo,Frio,25.0,49,37.0
+2026-02-23,Concha,Lunes,Lluvioso,12.0,92,69.0
+2026-02-23,Bolillo,Lunes,Lluvioso,3.5,276,276.0
+2026-02-23,Cuernito,Lunes,Lluvioso,15.0,78,71.0
+2026-02-23,Dona Chocolate,Lunes,Lluvioso,18.0,54,54.0
+2026-02-23,Oreja,Lunes,Lluvioso,14.0,64,59.0
+2026-02-23,Pan de Muerto,Lunes,Lluvioso,25.0,58,58.0
+2026-02-24,Concha,Martes,Nublado,12.0,84,72.0
+2026-02-24,Bolillo,Martes,Nublado,3.5,230,203.0
+2026-02-24,Cuernito,Martes,Nublado,15.0,63,52.0
+2026-02-24,Dona Chocolate,Martes,Nublado,18.0,52,48.0
+2026-02-24,Oreja,Martes,Nublado,14.0,35,33.0
+2026-02-24,Pan de Muerto,Martes,Nublado,25.0,31,26.0
+2026-02-25,Concha,Miercoles,Lluvioso,12.0,99,74.0
+2026-02-25,Bolillo,Miercoles,Lluvioso,3.5,255,227.0
+2026-02-25,Cuernito,Miercoles,Lluvioso,15.0,64,57.0
+2026-02-25,Dona Chocolate,Miercoles,Lluvioso,18.0,61,60.0
+2026-02-25,Oreja,Miercoles,Lluvioso,14.0,55,50.0
+2026-02-25,Pan de Muerto,Miercoles,Lluvioso,25.0,62,57.0
+2026-02-26,Concha,Jueves,Lluvioso,12.0,106,92.0
+2026-02-26,Bolillo,Jueves,Lluvioso,3.5,258,241.0
+2026-02-26,Cuernito,Jueves,Lluvioso,15.0,63,62.0
+2026-02-26,Dona Chocolate,Jueves,,,56,
+2026-02-26,Oreja,Jueves,Lluvioso,14.0,45,38.0
+2026-02-26,Pan de Muerto,Jueves,Lluvioso,25.0,39,36.0
+2026-02-27,Concha,Viernes,Nublado,12.0,89,78.0
+2026-02-27,Bolillo,Viernes,Nublado,3.5,211,180.0
+2026-02-27,Cuernito,Viernes,Nublado,15.0,55,48.0
+2026-02-27,Dona Chocolate,Viernes,Nublado,18.0,54,46.0
+2026-02-27,Oreja,Viernes,Nublado,14.0,57,51.0
+2026-02-27,Pan de Muerto,Viernes,Nublado,25.0,46,46.0
+2026-02-28,Concha,Sabado,Lluvioso,12.0,116,102.0
+2026-02-28,Bolillo,Sabado,Lluvioso,3.5,325,291.0
+2026-02-28,Cuernito,Sabado,Lluvioso,15.0,96,85.0
+2026-02-28,Dona Chocolate,Sabado,Lluvioso,18.0,63,58.0
+2026-02-28,Oreja,Sabado,Lluvioso,14.0,56,47.0
+2026-02-28,Pan de Muerto,Sabado,Lluvioso,25.0,58,53.0
+2026-03-01,Concha,Domingo,,,106,
+2026-03-01,Bolillo,Domingo,Soleado,3.5,289,256.0
+2026-03-01,Cuernito,Domingo,Soleado,15.0,80,63.0
+2026-03-01,Dona Chocolate,Domingo,Soleado,18.0,73,70.0
+2026-03-01,Oreja,Domingo,Soleado,14.0,49,39.0
+2026-03-01,Pan de Muerto,Domingo,Soleado,25.0,63,55.0
+2026-02-07,Cuernito,Sabado,,,83,
+2026-01-08,Concha,Jueves,,,98,
+2026-02-17,Dona Chocolate,Martes,,,52,
+20/02/2026,Cuernito,Viernes,,,83,
+2026-01-10,Cuernito,Sabado,,,67,
+2026.02.15,Cuernito,Domingo,,,68,
+2026-01-03,Dona Chocolate,Sabado,,,73,
+2026-01-10,Dona Chocolate,Sabado,,,74,
+2026-02-11,Cuernito,Miercoles,,,68,
+21/01/2026,Oreja,Miercoles,,,54,
+2026-01-14,Oreja,Miercoles,,,56,
+2026-03-01,Concha,Domingo,,,106,
+2026-02-05,Concha,Jueves,,,84,
+2026-02-26,Dona Chocolate,Jueves,,,56,
+2026-01-20,Pan de Muerto,Martes,,,53,

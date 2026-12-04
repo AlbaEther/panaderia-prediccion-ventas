@@ -1,0 +1,14 @@
+{
+    "antes": {
+        "filas": 375,
+        "duplicados": 15,
+        "nulos": 99,
+        "negativos_o_invalidos": 3
+    },
+    "despues": {
+        "filas": 339,
+        "duplicados": 0,
+        "nulos": 0,
+        "negativos_o_invalidos": 0
+    }
+}
