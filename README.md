@@ -68,5 +68,5 @@
 
 # \- Pedro Sebastián Alba Garcia
 
-# \- Nombre B
+# \- Juan David Domínguez Mota
 
