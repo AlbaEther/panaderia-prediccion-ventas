@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    command: streamlit run app/prueba.py --server.port=8501 --server.address=0.0.0.0
+    ports:
+      - "127.0.0.1:8502:8501"
+    volumes:
+      - ./data/clean:/app/data/clean
+      - panaderia_ml:/app/artifacts
+    restart: unless-stopped
+
+volumes:
+  panaderia_ml:
