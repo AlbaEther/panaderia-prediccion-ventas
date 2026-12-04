@@ -1,13 +1,15 @@
+import pandas as pd
+from sklearn.compose import ColumnTransformer
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import OneHotEncoder
 from sklearn.base import clone
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LinearRegression
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from pathlib import Path
-
-import pandas as pd
-from sklearn.compose import ColumnTransformer
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import OneHotEncoder
+import numpy as np
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.model_selection import KFold, cross_val_score
 
 RAIZ = Path(__file__).resolve().parents[1]
 df = pd.read_csv(RAIZ / "data" / "clean" / "ventas_limpias.csv")
@@ -71,6 +73,43 @@ for nombre, estimador in modelos.items():
     modelos_entrenados[nombre] = pipeline
 
     print(f"Entrenado: {nombre}")
+
+
+resultados = []
+validacion = KFold(n_splits=5, shuffle=True, random_state=42)
+
+for nombre, pipeline in modelos_entrenados.items():
+    errores_validacion = -cross_val_score(
+        pipeline,
+        X_train,
+        y_train,
+        cv=validacion,
+        scoring="neg_root_mean_squared_error",
+        error_score="raise",
+    )
+
+    y_pred = pipeline.predict(X_test)
+
+    resultados.append({
+        "modelo": nombre,
+        "RMSE_validacion": float(errores_validacion.mean()),
+        "MAE": float(mean_absolute_error(y_test, y_pred)),
+        "RMSE": float(np.sqrt(mean_squared_error(y_test, y_pred))),
+        "R2": float(r2_score(y_test, y_pred)),
+    })
+
+mejor_resultado = min(
+    resultados,
+    key=lambda fila: (fila["RMSE_validacion"], fila["modelo"]),
+)
+
+mejor_nombre = mejor_resultado["modelo"]
+mejor_modelo = modelos_entrenados[mejor_nombre]
+
+print("\nCOMPARACION DE MODELOS")
+print(pd.DataFrame(resultados).round(4).to_string(index=False))
+print("\nModelo seleccionado:", mejor_nombre)
+print("Criterio: menor RMSE en validacion cruzada del entrenamiento.")
 
 print(f"Registros: {len(df)}")
 print(f"Entrenamiento: {len(X_train)}")
