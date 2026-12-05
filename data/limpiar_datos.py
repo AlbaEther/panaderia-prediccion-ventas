@@ -1,12 +1,54 @@
 import pandas as pd
-import numpy as np
 import json
+from pathlib import Path
+
+
+RAIZ = Path(__file__).resolve().parents[1]
+DIAS_ES = {
+    0: "Lunes", 1: "Martes", 2: "Miercoles", 3: "Jueves",
+    4: "Viernes", 5: "Sabado", 6: "Domingo",
+}
+
+
+def convertir_fechas(valores):
+    """Lee los formatos admitidos sin intercambiar el mes y el día."""
+    texto = valores.astype("string").str.strip()
+    fechas = pd.Series(pd.NaT, index=valores.index, dtype="datetime64[ns]")
+    for formato in ("%Y-%m-%d", "%Y.%m.%d", "%d/%m/%Y"):
+        pendientes = fechas.isna()
+        fechas.loc[pendientes] = pd.to_datetime(
+            texto.loc[pendientes], format=formato, errors="coerce"
+        )
+    return fechas
+
+
+def contar_invalidos(datos):
+    producidas = pd.to_numeric(datos["piezas_producidas"], errors="coerce")
+    vendidas = pd.to_numeric(datos["piezas_vendidas"], errors="coerce")
+    precio = pd.to_numeric(datos["precio_unitario"], errors="coerce")
+    return int((
+        (producidas <= 0) | (producidas > 1000)
+        | (vendidas < 0) | (vendidas > producidas) | (precio <= 0)
+    ).sum())
+
+
+def auditar(datos):
+    fechas = convertir_fechas(datos["fecha"])
+    dias_esperados = fechas.dt.dayofweek.map(DIAS_ES)
+    dias_actuales = datos["dia_semana"].astype("string").str.strip().str.title()
+    return {
+        "filas": len(datos),
+        "duplicados": int(datos.duplicated().sum()),
+        "nulos": int(datos.isnull().sum().sum()),
+        "negativos_o_invalidos": contar_invalidos(datos),
+        "fechas_invalidas": int(fechas.isna().sum()),
+        "dias_inconsistentes": int(
+            (fechas.notna() & dias_actuales.ne(dias_esperados).fillna(True)).sum()
+        ),
+    }
 
 # Cargar datos crudos
-df_raw = pd.read_csv("data/raw/ventas_sucias.csv")
-filas_iniciales = len(df_raw)
-duplicados_iniciales = int(df_raw.duplicated().sum())
-nulos_iniciales = int(df_raw.isnull().sum().sum())
+df_raw = pd.read_csv(RAIZ / "data" / "raw" / "ventas_sucias.csv")
 
 df = df_raw.copy()
 
@@ -24,21 +66,20 @@ df["producto"] = df["producto"].astype(str).str.strip().str.title()
 df["clima"] = df["clima"].astype(str).str.strip().str.title()
 df["dia_semana"] = df["dia_semana"].astype(str).str.strip().str.title()
 
-df["fecha"] = pd.to_datetime(df["fecha"], format="mixed", dayfirst=True).dt.strftime("%Y-%m-%d")
+fechas = convertir_fechas(df["fecha"])
+df["dia_semana"] = fechas.dt.dayofweek.map(DIAS_ES)
+df["fecha"] = fechas.dt.strftime("%Y-%m-%d")
 
 # Re-imputar precios por si había nombres en minúsculas antes de unificar
 df["precio_unitario"] = df.groupby("producto")["precio_unitario"].transform(
     lambda x: x.fillna(x.median())
 )
 
-# 4. Filtrar registros negativos o absurdos y rellenar piezas vendidas nulas
+# 4. Filtrar registros inválidos y descartar filas con nulos restantes
 df = df[(df["piezas_producidas"] > 0) & (df["piezas_producidas"] <= 1000)]
 df = df[(df["piezas_vendidas"] >= 0) & (df["piezas_vendidas"] <= df["piezas_producidas"])]
-
-df["piezas_vendidas"] = df.groupby(["producto", "dia_semana"])["piezas_vendidas"].transform(
-    lambda x: x.fillna(x.median())
-)
-df = df.dropna().reset_index(drop=True)
+df = df[df["precio_unitario"] > 0]
+df = df.dropna().drop_duplicates().reset_index(drop=True)
 
 df["piezas_producidas"] = df["piezas_producidas"].astype(int)
 df["piezas_vendidas"] = df["piezas_vendidas"].astype(int)
@@ -61,28 +102,16 @@ df["nivel_demanda"] = pd.cut(
 )
 
 # 6. Exportar CSV limpio y resumen comparativo antes/después
-df.to_csv("data/clean/ventas_limpias.csv", index=False)
+carpeta_limpia = RAIZ / "data" / "clean"
+carpeta_limpia.mkdir(parents=True, exist_ok=True)
+df.to_csv(carpeta_limpia / "ventas_limpias.csv", index=False)
 
 resumen = {
-    "antes": {
-        "filas": filas_iniciales,
-        "duplicados": duplicados_iniciales,
-        "nulos": nulos_iniciales,
-        "negativos_o_invalidos": int(
-            (df_raw["piezas_vendidas"] < 0).sum() +
-            (df_raw["piezas_producidas"] < 0).sum() +
-            (df_raw["piezas_vendidas"] > 1000).sum()
-        )
-    },
-    "despues": {
-        "filas": len(df),
-        "duplicados": int(df.duplicated().sum()),
-        "nulos": int(df.isnull().sum().sum()),
-        "negativos_o_invalidos": 0
-    }
+    "antes": auditar(df_raw),
+    "despues": auditar(df)
 }
 
-with open("data/clean/resumen_limpieza.json", "w", encoding="utf-8") as f:
+with (carpeta_limpia / "resumen_limpieza.json").open("w", encoding="utf-8") as f:
     json.dump(resumen, f, indent=4, ensure_ascii=False)
 
 print("Limpieza completada con éxito:")
