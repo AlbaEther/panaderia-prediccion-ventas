@@ -1,0 +1,25 @@
+flowchart TB
+    U["Usuario"]
+    DATOS["Carpeta data/clean del equipo<br/>CSV y resumen de limpieza"]
+    MODELO["Carpeta ml del equipo<br/>Modelo y métricas · solo lectura"]
+
+    subgraph COMPOSE["Docker Compose en el equipo local"]
+        APP["app · Streamlit<br/>1 contenedor · puerto 8501"]
+        NG["nginx · balanceador<br/>1 contenedor · puerto 80"]
+        API1["api-1 · FastAPI<br/>Puerto 8000"]
+        API2["api-2 · FastAPI<br/>Puerto 8000"]
+        APP -->|"API_URL: http://nginx"| NG
+        NG --> API1
+        NG --> API2
+    end
+
+    U -->|"Dashboard: localhost:8502"| APP
+    U -->|"API: localhost:8001"| NG
+    DATOS -.->|"Montaje persistente"| APP
+    MODELO -.-> API1
+    MODELO -.-> API2
+
+    classDef servicio fill:#e0f2fe,stroke:#0369a1,color:#0f172a
+    classDef almacenamiento fill:#fef3c7,stroke:#a16207,color:#0f172a
+    class APP,NG,API1,API2 servicio
+    class DATOS,MODELO almacenamiento

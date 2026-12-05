@@ -1,0 +1,41 @@
+flowchart TB
+    U["Usuario"] --> ALB["Entrada Ingress y AWS ALB<br/>HTTP o HTTPS"]
+
+    subgraph EKS["Clúster Kubernetes propuesto en Amazon EKS"]
+        DAPP["Deployment app<br/>1 réplica"]
+        DAPI["Deployment api<br/>2 réplicas"]
+        SAPP["Service app · ClusterIP<br/>Puerto 8501"]
+        SAPI["Service api · ClusterIP<br/>Puerto 8000 · balanceo entre réplicas"]
+
+        subgraph NODO1["Worker Node 1"]
+            PAPP["Pod app<br/>Contenedor Streamlit"]
+            PAPI1["Pod api-1<br/>Contenedor FastAPI"]
+        end
+
+        subgraph NODO2["Worker Node 2"]
+            PAPI2["Pod api-2<br/>Contenedor FastAPI"]
+        end
+
+        PVC["PVC compartido · ReadWriteMany<br/>PV mediante controlador EFS CSI"]
+
+        DAPP -.-> PAPP
+        DAPI -.-> PAPI1
+        DAPI -.-> PAPI2
+        SAPP --> PAPP
+        PAPP -->|"API_URL: http://api:8000"| SAPI
+        SAPI --> PAPI1
+        SAPI --> PAPI2
+        PAPP -.->|"Datos limpios"| PVC
+        PAPI1 -.->|"Modelo y métricas"| PVC
+        PAPI2 -.->|"Modelo y métricas"| PVC
+    end
+
+    ALB --> SAPP
+    PVC --- EFS["Amazon EFS<br/>Almacenamiento persistente compartido"]
+
+    classDef pod fill:#dcfce7,stroke:#15803d,color:#0f172a
+    classDef servicio fill:#e0f2fe,stroke:#0369a1,color:#0f172a
+    classDef controlador fill:#fef3c7,stroke:#a16207,color:#0f172a
+    class PAPP,PAPI1,PAPI2 pod
+    class SAPP,SAPI,ALB servicio
+    class DAPP,DAPI controlador
