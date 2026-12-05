@@ -3,12 +3,16 @@
         "filas": 375,
         "duplicados": 15,
         "nulos": 99,
-        "negativos_o_invalidos": 3
+        "negativos_o_invalidos": 3,
+        "fechas_invalidas": 0,
+        "dias_inconsistentes": 0
     },
     "despues": {
         "filas": 339,
         "duplicados": 0,
         "nulos": 0,
-        "negativos_o_invalidos": 0
+        "negativos_o_invalidos": 0,
+        "fechas_invalidas": 0,
+        "dias_inconsistentes": 0
     }
 }
