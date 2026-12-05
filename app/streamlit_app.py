@@ -101,3 +101,113 @@ st.download_button(
     file_name="reporte_panaderia_filtrado.csv",
     mime="text/csv"
 )
+
+
+st.divider()
+st.subheader("Comparación de modelos y predicción de ventas")
+
+api_base_ml = os.getenv("API_URL", "http://localhost:8001").rstrip("/")
+
+try:
+    respuesta_metricas_ml = requests.get(f"{api_base_ml}/metricas", timeout=5)
+    respuesta_metricas_ml.raise_for_status()
+    info_ml = respuesta_metricas_ml.json()
+
+    respuesta_opciones_ml = requests.get(f"{api_base_ml}/opciones", timeout=5)
+    respuesta_opciones_ml.raise_for_status()
+    opciones_ml = respuesta_opciones_ml.json()
+except requests.RequestException:
+    st.error(
+        "El servicio de predicción no está disponible. "
+        "Intenta de nuevo en unos momentos."
+    )
+else:
+    st.markdown(f"**Modelo seleccionado automáticamente:** {info_ml['mejor_modelo']}")
+    st.caption(
+        "Criterio: menor RMSE en validación cruzada del entrenamiento. "
+        f"Entrenamiento: {info_ml['registros_entrenamiento']} registros. "
+        f"Prueba: {info_ml['registros_prueba']} registros."
+    )
+
+    tabla_ml = pd.DataFrame(info_ml["metricas"]).rename(columns={
+        "modelo": "Modelo",
+        "RMSE_validacion": "RMSE validación",
+        "MAE": "MAE prueba",
+        "RMSE": "RMSE prueba",
+        "R2": "R² prueba",
+    })
+    st.dataframe(tabla_ml.round(4), use_container_width=True, hide_index=True)
+    st.caption(
+        "MAE y RMSE: cuanto menores, mejor. "
+        "R²: cuanto más cercano a 1, mejor. "
+        "Las métricas de prueba corresponden a datos reservados para evaluación."
+    )
+
+    st.subheader("Estimar ventas diarias")
+    producto_ml = st.selectbox(
+        "Producto para la predicción",
+        opciones_ml["producto"],
+        key="ml_producto",
+    )
+
+    precios_ml = df.groupby("producto")["precio_unitario"].median().to_dict()
+    precio_base_ml = float(precios_ml.get(producto_ml, 1.0))
+    dias_ordenados_ml = [
+        dia for dia in [
+            "Lunes", "Martes", "Miercoles", "Jueves", "Viernes", "Sabado", "Domingo"
+        ] if dia in opciones_ml["dia_semana"]
+    ]
+
+    with st.form("prediccion_ventas"):
+        campo_dia_ml, campo_clima_ml, campo_precio_ml = st.columns(3)
+        dia_ml = campo_dia_ml.selectbox(
+            "Día de la semana", dias_ordenados_ml, key="ml_dia"
+        )
+        clima_ml = campo_clima_ml.selectbox(
+            "Clima esperado", opciones_ml["clima"], key="ml_clima"
+        )
+        precio_ml = campo_precio_ml.number_input(
+            "Precio unitario ($)",
+            min_value=0.01,
+            value=precio_base_ml,
+            step=0.50,
+            format="%.2f",
+            key=f"ml_precio_{producto_ml}",
+        )
+        calcular_ml = st.form_submit_button("Calcular venta estimada")
+
+    if calcular_ml:
+        entrada_ml = {
+            "producto": producto_ml,
+            "dia_semana": dia_ml,
+            "clima": clima_ml,
+            "precio_unitario": precio_ml,
+        }
+        st.session_state.pop("resultado_ml", None)
+        try:
+            with st.spinner("Calculando estimación..."):
+                respuesta_ml = requests.post(
+                    f"{api_base_ml}/predict", json=entrada_ml, timeout=5
+                )
+                respuesta_ml.raise_for_status()
+                st.session_state["resultado_ml"] = {
+                    "entrada": entrada_ml,
+                    "respuesta": respuesta_ml.json(),
+                }
+        except requests.RequestException:
+            st.error("No se pudo calcular la estimación. Intenta de nuevo.")
+
+    if "resultado_ml" in st.session_state:
+        resultado_ml = st.session_state["resultado_ml"]
+        datos_ml = resultado_ml["entrada"]
+        salida_ml = resultado_ml["respuesta"]
+        st.success(
+            f"Venta estimada: **{salida_ml['piezas_estimadas']} piezas** "
+            f"de **{datos_ml['producto']}**."
+        )
+        st.caption(
+            f"{datos_ml['dia_semana']} · {datos_ml['clima']} · "
+            f"Precio: ${datos_ml['precio_unitario']:.2f} · "
+            f"Modelo: {salida_ml['modelo']}."
+        )
+        st.caption("Estimación de ventas para apoyar la planeación de producción.")
